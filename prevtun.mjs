@@ -240,10 +240,36 @@ async function runBrowserLogin(serverBase) {
   });
 }
 
+async function createQuickTunnel(serverBase, port) {
+  const res = await fetch(`${serverBase}/api/quick-tunnels`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ localPortHint: port }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    console.error(`[Prevtun] ${data.error || `Failed to create quick tunnel (${res.status})`}`);
+    process.exit(1);
+  }
+  return data;
+}
+
 async function resolveTunnelFromAccount(serverBase, nameFlag, explicitPort) {
   const cfg = readConfig();
   const entry = cfg.servers?.[serverBase];
   if (!entry?.apiKey) {
+    if (explicitPort && !nameFlag) {
+      const qt = await createQuickTunnel(serverBase, explicitPort);
+      const useColor = Boolean(process.stdout.isTTY) && !process.env.NO_COLOR;
+      const c = (code, text) => (useColor ? `\x1b[${code}m${text}\x1b[0m` : text);
+      console.log("");
+      console.log(`${c("1;32", "● Prevtun Quick Tunnel")} ${c("2", "(no login required · 4h TTL)")}`);
+      console.log(`  Public URL : ${c("4;36", qt.url)}`);
+      console.log(`  Forwarding : http://127.0.0.1:${explicitPort}`);
+      console.log(`  ${c("2", "Need custom subdomains or no expiry? Run: npx prevtun login")}`);
+      console.log("");
+      return { apiKey: qt.token, fqdn: qt.fqdn, port: explicitPort };
+    }
     console.error(`[Prevtun] Not logged in to ${serverBase}. Run:\n  npx prevtun login${serverBase !== "https://prevtun.com" ? ` --server ${serverBase}` : ""}`);
     process.exit(1);
   }
