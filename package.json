@@ -1,0 +1,27 @@
+{
+  "name": "prevtun",
+  "version": "0.3.2",
+  "description": "Prevtun CLI — Expose localhost HTTP & WebSocket demos to *.demopages.cv and *.demopages.loc.cc",
+  "type": "module",
+  "bin": {
+    "prevtun": "prevtun.mjs"
+  },
+  "files": [
+    "prevtun.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "tunnel",
+    "localhost",
+    "reverse-proxy",
+    "demo",
+    "prevtun",
+    "demopages"
+  ],
+  "author": "Azrial Galih Prasetyo (@al.sebirumatahari_ / @sbmshop)",
+  "license": "MIT",
+  "homepage": "https://prevtun.com"
+}
