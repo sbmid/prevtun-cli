@@ -370,7 +370,9 @@ if (subcommand === "logout") {
 function buildWsUrl(serverBase, token, fqdn) {
   const parsed = new URL(serverBase);
   const wsProto = parsed.protocol === "http:" ? "ws:" : "wss:";
-  const u = new URL(`${wsProto}//${parsed.host}/ws/tunnel`);
+  const isProdPrevtun = parsed.hostname === "prevtun.com" || parsed.hostname === "dash.prevtun.com";
+  const wsHost = isProdPrevtun ? "relay.prevtun.com" : parsed.host;
+  const u = new URL(`${wsProto}//${wsHost}/ws/tunnel`);
   u.searchParams.set("token", token);
   if (fqdn) u.searchParams.set("fqdn", fqdn);
   return u.toString();

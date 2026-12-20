@@ -1,6 +1,6 @@
 {
   "name": "prevtun",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Prevtun CLI — Expose localhost HTTP & WebSocket demos to *.demopages.cv and *.demopages.loc.cc",
   "type": "module",
   "bin": {
