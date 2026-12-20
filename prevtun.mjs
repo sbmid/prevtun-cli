@@ -263,7 +263,7 @@ async function resolveTunnelFromAccount(serverBase, nameFlag, explicitPort) {
       const useColor = Boolean(process.stdout.isTTY) && !process.env.NO_COLOR;
       const c = (code, text) => (useColor ? `\x1b[${code}m${text}\x1b[0m` : text);
       console.log("");
-      console.log(`${c("1;32", "● Prevtun Quick Tunnel")} ${c("2", "(no login required · 4h TTL)")}`);
+      console.log(`${c("1;32", "● Prevtun Quick Tunnel")} ${c("2", "(no login required · no time limit)")}`);
       console.log(`  Public URL : ${c("4;36", qt.url)}`);
       console.log(`  Forwarding : http://127.0.0.1:${explicitPort}`);
       console.log(`  ${c("2", "Need custom subdomains or no expiry? Run: npx prevtun login")}`);
